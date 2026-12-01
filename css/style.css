@@ -1,0 +1,135 @@
+/* ===== CSS değişkenleri ===== */
+:root {
+  --renk-ana: #1f4e79;
+  --renk-ana-koyu: #163a5a;
+  --renk-vurgu: #f2a541;
+  --renk-arka-plan: #f5f7fa;
+  --renk-kart: #ffffff;
+  --renk-yazi: #222222;
+  --renk-yazi-acik: #ffffff;
+  --renk-kenarlik: #d0d7e1;
+  --renk-hata: #c0392b;
+  --renk-basari: #1e8449;
+
+  --yazi-tipi: "Segoe UI", Arial, sans-serif;
+
+  --bosluk-kucuk: 0.5rem;
+  --bosluk-orta: 1rem;
+  --bosluk-buyuk: 2rem;
+
+  --kose-yuvarlakligi: 6px;
+  --gecis-suresi: 0.3s;
+}
+
+/* ===== Temel düzen ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--yazi-tipi);
+  line-height: 1.6;
+  color: var(--renk-yazi);
+  background-color: var(--renk-arka-plan);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--renk-ana);
+  line-height: 1.3;
+}
+
+main {
+  padding: var(--bosluk-orta);
+}
+
+section {
+  margin-bottom: var(--bosluk-buyuk);
+}
+
+a {
+  color: var(--renk-ana);
+  transition: color var(--gecis-suresi);
+}
+
+a:hover,
+a:focus {
+  color: var(--renk-vurgu);
+}
+
+/* Klavyeyle gezinirken odaklanan öğe belli olsun */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus {
+  outline: 3px solid var(--renk-vurgu);
+  outline-offset: 2px;
+}
+
+/* ===== Header ve menü (Flexbox) ===== */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--bosluk-orta);
+  background-color: var(--renk-ana);
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--renk-yazi-acik);
+  text-decoration: none;
+}
+
+.menu-dugmesi {
+  padding: var(--bosluk-kucuk) var(--bosluk-orta);
+  font-family: var(--yazi-tipi);
+  font-size: 1rem;
+  color: var(--renk-ana);
+  background-color: var(--renk-yazi-acik);
+  border: none;
+  border-radius: var(--kose-yuvarlakligi);
+  cursor: pointer;
+  transition: background-color var(--gecis-suresi), color var(--gecis-suresi);
+}
+
+.menu-dugmesi:hover,
+.menu-dugmesi:focus {
+  color: var(--renk-yazi-acik);
+  background-color: var(--renk-vurgu);
+}
+
+.ana-menu ul {
+  display: flex;
+  gap: var(--bosluk-orta);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ana-menu a {
+  display: block;
+  padding: var(--bosluk-kucuk);
+  color: var(--renk-yazi-acik);
+  text-decoration: none;
+  border-radius: var(--kose-yuvarlakligi);
+  transition: background-color var(--gecis-suresi), color var(--gecis-suresi);
+}
+
+.ana-menu a:hover,
+.ana-menu a:focus {
+  color: var(--renk-ana);
+  background-color: var(--renk-yazi-acik);
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  padding: var(--bosluk-orta);
+  text-align: center;
+  color: var(--renk-yazi-acik);
+  background-color: var(--renk-ana-koyu);
+}
