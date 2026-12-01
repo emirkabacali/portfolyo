@@ -103,11 +103,27 @@ textarea:focus {
   background-color: var(--renk-vurgu);
 }
 
+/* Telefon (mobile-first): menü varsayılan olarak gizli */
+.ana-menu {
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: max-height var(--gecis-suresi) ease, visibility var(--gecis-suresi);
+}
+
+/* JS .acik sınıfını ekleyince menü açılır */
+.ana-menu.acik {
+  max-height: 15rem;
+  visibility: visible;
+}
+
 .ana-menu ul {
   display: flex;
-  gap: var(--bosluk-orta);
+  flex-direction: column;
+  gap: var(--bosluk-kucuk);
   margin: 0;
-  padding: 0;
+  padding: var(--bosluk-kucuk) 0 0;
   list-style: none;
 }
 
@@ -132,4 +148,40 @@ textarea:focus {
   text-align: center;
   color: var(--renk-yazi-acik);
   background-color: var(--renk-ana-koyu);
+}
+
+/* ===== Tablet: 600px ve üzeri ===== */
+@media (min-width: 600px) {
+  .menu-dugmesi {
+    display: none;
+  }
+
+  .ana-menu {
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    visibility: visible;
+  }
+
+  .ana-menu ul {
+    flex-direction: row;
+    gap: var(--bosluk-orta);
+    padding: 0;
+  }
+
+  main {
+    padding: var(--bosluk-buyuk);
+  }
+}
+
+/* ===== Masaüstü: 1024px ve üzeri ===== */
+@media (min-width: 1024px) {
+  .site-header {
+    padding: var(--bosluk-orta) var(--bosluk-buyuk);
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
 }
