@@ -102,6 +102,7 @@ if (aramaKutusu) {
 // ===== İletişim sayfası: form doğrulama =====
 const iletisimFormu = document.querySelector('#iletisim-formu');
 const basariMesaji = document.querySelector('#basari-mesaji');
+const TASLAK_ANAHTARI = 'iletisimTaslagi'; // localStorage anahtarı
 
 // Bir alan için hata mesajını döndürür; alan geçerliyse boş metin döndürür
 function hataMesajiBul(alan) {
@@ -149,6 +150,7 @@ if (iletisimFormu && basariMesaji) {
     if (formuDogrula()) {
       basariMesaji.textContent = 'Teşekkürler! Mesajınız başarıyla alındı.';
       iletisimFormu.reset();
+      localStorage.removeItem(TASLAK_ANAHTARI);
     }
   });
 
@@ -158,4 +160,33 @@ if (iletisimFormu && basariMesaji) {
       alaniDogrula(event.target);
     }
   });
+}
+
+// ===== İletişim sayfası: form taslağını localStorage'da saklama =====
+
+// Formdaki değerleri nesne olarak localStorage'a kaydeder
+function taslagiKaydet() {
+  const taslak = {
+    ad: iletisimFormu.ad.value,
+    eposta: iletisimFormu.eposta.value,
+    mesaj: iletisimFormu.mesaj.value
+  };
+  localStorage.setItem(TASLAK_ANAHTARI, JSON.stringify(taslak));
+}
+
+// Kayıtlı taslak varsa alanlara geri yazar
+function taslagiYukle() {
+  const kayitliTaslak = localStorage.getItem(TASLAK_ANAHTARI);
+  if (!kayitliTaslak) {
+    return;
+  }
+  const taslak = JSON.parse(kayitliTaslak);
+  iletisimFormu.ad.value = taslak.ad || '';
+  iletisimFormu.eposta.value = taslak.eposta || '';
+  iletisimFormu.mesaj.value = taslak.mesaj || '';
+}
+
+if (iletisimFormu) {
+  taslagiYukle();
+  iletisimFormu.addEventListener('input', taslagiKaydet);
 }
