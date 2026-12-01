@@ -190,6 +190,29 @@ textarea:focus {
   font-weight: bold;
 }
 
+/* ===== Arama kutusu ===== */
+.projeler-baslik label {
+  display: block;
+  margin-bottom: var(--bosluk-kucuk);
+  font-weight: bold;
+}
+
+#arama-kutusu {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--bosluk-kucuk);
+  font-family: var(--yazi-tipi);
+  font-size: 1rem;
+  border: 1px solid var(--renk-kenarlik);
+  border-radius: var(--kose-yuvarlakligi);
+  transition: border-color var(--gecis-suresi);
+}
+
+#arama-kutusu:hover,
+#arama-kutusu:focus {
+  border-color: var(--renk-ana);
+}
+
 /* ===== Tablet: 600px ve üzeri ===== */
 @media (min-width: 600px) {
   .menu-dugmesi {

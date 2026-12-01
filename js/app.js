@@ -13,7 +13,7 @@ const durumMesaji = document.querySelector('#durum-mesaji');
 const projeKartlari = document.querySelector('#proje-kartlari');
 let tumProjeler = [];
 
-// Tek bir proje için article kartı oluşturur (innerHTML kullanılmaz)
+// Tek bir proje için article kartı oluşturur (createElement + textContent)
 function projeKartiOlustur(proje) {
   const kart = document.createElement('article');
   kart.classList.add('proje-karti');
@@ -48,6 +48,11 @@ function projeKartiOlustur(proje) {
 // Verilen proje dizisini kart olarak ekrana basar
 function projeleriGoster(projeler) {
   projeKartlari.replaceChildren();
+  if (projeler.length === 0) {
+    durumMesaji.textContent = 'Aramanıza uygun proje bulunamadı.';
+    return;
+  }
+  durumMesaji.textContent = '';
   projeler.forEach((proje) => {
     projeKartlari.appendChild(projeKartiOlustur(proje));
   });
@@ -71,4 +76,25 @@ async function projeleriYukle() {
 
 if (durumMesaji && projeKartlari) {
   projeleriYukle();
+}
+
+// ===== Projeler sayfası: arama =====
+const aramaKutusu = document.querySelector('#arama-kutusu');
+
+// Projenin adında, açıklamasında veya teknolojilerinde aranan metin geçiyor mu?
+function projeAramayaUyuyorMu(proje, arananMetin) {
+  const birlesikMetin = [proje.ad, proje.aciklama, ...proje.teknolojiler]
+    .join(' ')
+    .toLocaleLowerCase('tr');
+  return birlesikMetin.includes(arananMetin);
+}
+
+if (aramaKutusu) {
+  aramaKutusu.addEventListener('input', () => {
+    const arananMetin = aramaKutusu.value.trim().toLocaleLowerCase('tr');
+    const eslesenProjeler = tumProjeler.filter((proje) =>
+      projeAramayaUyuyorMu(proje, arananMetin)
+    );
+    projeleriGoster(eslesenProjeler);
+  });
 }
