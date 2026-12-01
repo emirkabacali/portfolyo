@@ -1,18 +1,56 @@
 [
   {
-    "ad": "[PROJE 1 ADI]",
-    "aciklama": "[Proje 1 için kısa açıklama]",
-    "teknolojiler": ["[Teknoloji 1]", "[Teknoloji 2]"]
+    "ad": "Uptime Monitor",
+    "aciklama": "Web sitelerini ve API'leri sürekli kontrol eden, her kontrolü kaydeden, site çökünce ve düzelince Telegram ile uyarı gönderen izleme servisi.",
+    "teknolojiler": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Celery",
+      "Redis",
+      "Docker"
+    ],
+    "link": "https://github.com/emirkabacali/uptime-monitor"
   },
   {
-    "ad": "[PROJE 2 ADI]",
-    "aciklama": "[Proje 2 için kısa açıklama]",
-    "teknolojiler": ["[Teknoloji 1]", "[Teknoloji 2]"]
+    "ad": "SmishGuard-TR",
+    "aciklama": "Türkçe SMS mesajlarında oltalama (smishing) riskini makine öğrenmesi ve kural motorunu birleştirerek ölçen, her sonuç için gerekçe veren analiz projesi.",
+    "teknolojiler": [
+      "Python",
+      "scikit-learn",
+      "Jupyter Notebook"
+    ],
+    "link": "https://github.com/emirkabacali/smishguard-tr"
+  },
+  {
+    "ad": "SeatLock",
+    "aciklama": "Yoğun eş zamanlı trafikte bile aynı koltuğun iki kez satılmasını engelleyen etkinlik bileti rezervasyon REST API'si.",
+    "teknolojiler": [
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Redis",
+      "Docker"
+    ],
+    "link": "https://github.com/emirkabacali/seatlock"
+  },
+  {
+    "ad": "Local LLM Agent",
+    "aciklama": "Hazır bir agent framework'ü kullanmadan, yerel bir dil modeliyle (Ollama + Qwen2.5-Coder) araç çağırabilen sade bir yapay zekâ ajanı.",
+    "teknolojiler": [
+      "Python",
+      "Ollama"
+    ],
+    "link": "https://github.com/emirkabacali/local-llm-agent"
   },
   {
     "ad": "Kişisel Portfolyo Sitesi",
     "aciklama": "CEN303 Web Mobil Programlama dersi final projesi olarak hazırladığım, çok sayfalı ve duyarlı kişisel portfolyo sitesi.",
-    "teknolojiler": ["HTML", "CSS", "JavaScript"],
+    "teknolojiler": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "link": "https://github.com/emirkabacali/portfolyo"
   }
 ]

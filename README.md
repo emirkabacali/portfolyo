@@ -103,8 +103,20 @@ dosyasından fetch ve async/await ile çekiliyor.
 
 ## Yapay zekâ ve kaynak kullanımı beyanı
 
-[YAPAY ZEKÂ BEYANI — Emir kendi ifadesiyle dürüstçe dolduracak. Örnek: "Proje planı Claude
-ile hazırlandı; kodlama Claude Code yardımıyla, her adım açıklanarak yapıldı. ..."]
+Bu projede yapay zekâ araçlarından şu şekilde yararlandım:
+
+- **Planlama (Claude):** Ödev PDF'indeki gereksinimleri maddelere ayıran ve projeyi
+  aşamalara bölen yol haritası Claude yardımıyla hazırlandı.
+- **Kodlama (Claude Code):** HTML, CSS ve JavaScript kodları, bu yol haritasına göre aşama
+  aşama Claude Code ile yazıldı. Her aşamanın sonunda kabul ölçütleri tarayıcıda test edildi
+  ve ayrı bir commit atıldı.
+- **İçerik:** "Hakkımda" metni ve proje açıklamaları, GitHub profilimdeki ve depolarımdaki
+  bilgilerden Claude Code ile Türkçe olarak özetlendi; tarafımdan kontrol edildi.
+- **Test ve README:** Ekran görüntüleri ve README'deki gereksinim → satır tablosu Claude Code
+  ile oluşturuldu, satır numaraları koddan kontrol edildi.
+
+Hazır şablon veya eğitim videosu kullanılmadı. Kodun her bölümünün ne yaptığını
+açıklayabilecek şekilde inceledim.
 
 ## Teknik not
 
