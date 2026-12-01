@@ -24,6 +24,29 @@
     <section class="iletisim">
       <h1>İletişim</h1>
       <p>Bana aşağıdaki form ile ulaşabilirsiniz.</p>
+
+      <form class="iletisim-formu" id="iletisim-formu" novalidate>
+        <div class="form-alani">
+          <label for="ad">Adınız</label>
+          <input type="text" id="ad" name="ad" required minlength="2">
+          <p class="hata-mesaji" id="ad-hata"></p>
+        </div>
+
+        <div class="form-alani">
+          <label for="eposta">E-posta adresiniz</label>
+          <input type="email" id="eposta" name="eposta" required>
+          <p class="hata-mesaji" id="eposta-hata"></p>
+        </div>
+
+        <div class="form-alani">
+          <label for="mesaj">Mesajınız</label>
+          <textarea id="mesaj" name="mesaj" rows="5" required minlength="10"></textarea>
+          <p class="hata-mesaji" id="mesaj-hata"></p>
+        </div>
+
+        <button type="submit" class="gonder-dugmesi">Gönder</button>
+        <p class="basari-mesaji" id="basari-mesaji"></p>
+      </form>
     </section>
   </main>
 

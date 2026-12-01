@@ -213,6 +213,73 @@ textarea:focus {
   border-color: var(--renk-ana);
 }
 
+/* ===== İletişim formu ===== */
+.iletisim-formu {
+  max-width: 600px;
+}
+
+.form-alani {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--bosluk-orta);
+}
+
+.form-alani label {
+  margin-bottom: var(--bosluk-kucuk);
+  font-weight: bold;
+}
+
+.form-alani input,
+.form-alani textarea {
+  padding: var(--bosluk-kucuk);
+  font-family: var(--yazi-tipi);
+  font-size: 1rem;
+  border: 1px solid var(--renk-kenarlik);
+  border-radius: var(--kose-yuvarlakligi);
+  transition: border-color var(--gecis-suresi);
+}
+
+.form-alani input:hover,
+.form-alani textarea:hover,
+.form-alani input:focus,
+.form-alani textarea:focus {
+  border-color: var(--renk-ana);
+}
+
+/* JS hatalı alana bu sınıfı ekler */
+.form-alani .hatali {
+  border: 2px solid var(--renk-hata);
+}
+
+.hata-mesaji {
+  min-height: 1.2em;
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--renk-hata);
+}
+
+.gonder-dugmesi {
+  padding: var(--bosluk-kucuk) var(--bosluk-buyuk);
+  font-family: var(--yazi-tipi);
+  font-size: 1rem;
+  color: var(--renk-yazi-acik);
+  background-color: var(--renk-ana);
+  border: none;
+  border-radius: var(--kose-yuvarlakligi);
+  cursor: pointer;
+  transition: background-color var(--gecis-suresi);
+}
+
+.gonder-dugmesi:hover,
+.gonder-dugmesi:focus {
+  background-color: var(--renk-vurgu);
+}
+
+.basari-mesaji {
+  font-weight: bold;
+  color: var(--renk-basari);
+}
+
 /* ===== Tablet: 600px ve üzeri ===== */
 @media (min-width: 600px) {
   .menu-dugmesi {
