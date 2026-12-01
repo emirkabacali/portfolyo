@@ -150,6 +150,46 @@ textarea:focus {
   background-color: var(--renk-ana-koyu);
 }
 
+/* ===== Projeler sayfası: kart listesi (CSS Grid) ===== */
+.proje-kartlari {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--bosluk-orta);
+}
+
+.proje-karti {
+  padding: var(--bosluk-orta);
+  background-color: var(--renk-kart);
+  border: 1px solid var(--renk-kenarlik);
+  border-radius: var(--kose-yuvarlakligi);
+}
+
+.proje-karti h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.teknolojiler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-kucuk);
+  margin: 0 0 var(--bosluk-orta);
+  padding: 0;
+  list-style: none;
+}
+
+.teknolojiler li {
+  padding: 0.1rem var(--bosluk-kucuk);
+  font-size: 0.85rem;
+  color: var(--renk-yazi-acik);
+  background-color: var(--renk-ana);
+  border-radius: var(--kose-yuvarlakligi);
+}
+
+.durum-mesaji {
+  font-weight: bold;
+}
+
 /* ===== Tablet: 600px ve üzeri ===== */
 @media (min-width: 600px) {
   .menu-dugmesi {
@@ -172,6 +212,10 @@ textarea:focus {
   main {
     padding: var(--bosluk-buyuk);
   }
+
+  .proje-kartlari {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* ===== Masaüstü: 1024px ve üzeri ===== */
@@ -183,5 +227,9 @@ textarea:focus {
   main {
     max-width: 1100px;
     margin: 0 auto;
+  }
+
+  .proje-kartlari {
+    grid-template-columns: repeat(3, 1fr);
   }
 }

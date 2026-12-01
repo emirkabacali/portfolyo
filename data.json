@@ -1,0 +1,18 @@
+[
+  {
+    "ad": "[PROJE 1 ADI]",
+    "aciklama": "[Proje 1 için kısa açıklama]",
+    "teknolojiler": ["[Teknoloji 1]", "[Teknoloji 2]"]
+  },
+  {
+    "ad": "[PROJE 2 ADI]",
+    "aciklama": "[Proje 2 için kısa açıklama]",
+    "teknolojiler": ["[Teknoloji 1]", "[Teknoloji 2]"]
+  },
+  {
+    "ad": "Kişisel Portfolyo Sitesi",
+    "aciklama": "CEN303 Web Mobil Programlama dersi final projesi olarak hazırladığım, çok sayfalı ve duyarlı kişisel portfolyo sitesi.",
+    "teknolojiler": ["HTML", "CSS", "JavaScript"],
+    "link": "https://github.com/emirkabacali/portfolyo"
+  }
+]
