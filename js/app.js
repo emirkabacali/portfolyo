@@ -98,3 +98,64 @@ if (aramaKutusu) {
     projeleriGoster(eslesenProjeler);
   });
 }
+
+// ===== İletişim sayfası: form doğrulama =====
+const iletisimFormu = document.querySelector('#iletisim-formu');
+const basariMesaji = document.querySelector('#basari-mesaji');
+
+// Bir alan için hata mesajını döndürür; alan geçerliyse boş metin döndürür
+function hataMesajiBul(alan) {
+  const deger = alan.value.trim();
+  if (alan.required && deger === '') {
+    return 'Bu alan boş bırakılamaz.';
+  }
+  if (alan.minLength > 0 && deger.length < alan.minLength) {
+    return 'En az ' + alan.minLength + ' karakter girmelisiniz.';
+  }
+  if (alan.validity.typeMismatch) {
+    return 'Lütfen geçerli bir e-posta adresi girin.';
+  }
+  return '';
+}
+
+// Alanı kontrol eder, mesajı alanın altındaki öğeye yazar
+function alaniDogrula(alan) {
+  const hataOgesi = document.querySelector('#' + alan.id + '-hata');
+  const mesaj = hataMesajiBul(alan);
+  hataOgesi.textContent = mesaj;
+  if (mesaj) {
+    alan.classList.add('hatali');
+    return false;
+  }
+  alan.classList.remove('hatali');
+  return true;
+}
+
+// Formdaki tüm alanları kontrol eder; hepsi geçerliyse true döndürür
+function formuDogrula() {
+  let formGecerli = true;
+  iletisimFormu.querySelectorAll('input, textarea').forEach((alan) => {
+    if (!alaniDogrula(alan)) {
+      formGecerli = false;
+    }
+  });
+  return formGecerli;
+}
+
+if (iletisimFormu && basariMesaji) {
+  iletisimFormu.addEventListener('submit', (event) => {
+    event.preventDefault();
+    basariMesaji.textContent = '';
+    if (formuDogrula()) {
+      basariMesaji.textContent = 'Teşekkürler! Mesajınız başarıyla alındı.';
+      iletisimFormu.reset();
+    }
+  });
+
+  // Hatalı bir alan düzeltilince hata mesajı hemen temizlensin
+  iletisimFormu.addEventListener('input', (event) => {
+    if (event.target.classList.contains('hatali')) {
+      alaniDogrula(event.target);
+    }
+  });
+}
