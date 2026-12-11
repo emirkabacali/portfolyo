@@ -1,15 +1,15 @@
 /* ===== CSS değişkenleri ===== */
 :root {
-  --renk-ana: #1f4e79;
-  --renk-ana-koyu: #163a5a;
-  --renk-vurgu: #f2a541;
-  --renk-arka-plan: #f5f7fa;
-  --renk-kart: #ffffff;
-  --renk-yazi: #222222;
+  --renk-ana: #8ab4f8;
+  --renk-ana-koyu: #11141b;
+  --renk-vurgu: #f2c46d;
+  --renk-arka-plan: #0b0d12;
+  --renk-kart: #161a23;
+  --renk-yazi: #e6e8ee;
   --renk-yazi-acik: #ffffff;
-  --renk-kenarlik: #d0d7e1;
-  --renk-hata: #c0392b;
-  --renk-basari: #1e8449;
+  --renk-kenarlik: #2a3040;
+  --renk-hata: #ff6b6b;
+  --renk-basari: #4ade80;
 
   --yazi-tipi: "Segoe UI", Arial, sans-serif;
 
@@ -92,7 +92,7 @@ textarea:focus {
   justify-content: space-between;
   align-items: center;
   padding: var(--bosluk-orta);
-  background-color: var(--renk-ana);
+  background-color: var(--renk-ana-koyu);
 }
 
 .logo {
@@ -106,9 +106,9 @@ textarea:focus {
   padding: var(--bosluk-kucuk) var(--bosluk-orta);
   font-family: var(--yazi-tipi);
   font-size: 1rem;
-  color: var(--renk-ana);
-  background-color: var(--renk-yazi-acik);
-  border: none;
+  color: var(--renk-yazi);
+  background-color: var(--renk-kart);
+  border: 1px solid var(--renk-kenarlik);
   border-radius: var(--kose-yuvarlakligi);
   cursor: pointer;
   transition: background-color var(--gecis-suresi), color var(--gecis-suresi);
@@ -116,7 +116,7 @@ textarea:focus {
 
 .menu-dugmesi:hover,
 .menu-dugmesi:focus {
-  color: var(--renk-yazi-acik);
+  color: var(--renk-arka-plan);
   background-color: var(--renk-vurgu);
 }
 
@@ -155,8 +155,8 @@ textarea:focus {
 
 .ana-menu a:hover,
 .ana-menu a:focus {
-  color: var(--renk-ana);
-  background-color: var(--renk-yazi-acik);
+  color: var(--renk-arka-plan);
+  background-color: var(--renk-ana);
 }
 
 /* ===== Footer ===== */
@@ -198,7 +198,7 @@ textarea:focus {
 .teknolojiler li {
   padding: 0.1rem var(--bosluk-kucuk);
   font-size: 0.85rem;
-  color: var(--renk-yazi-acik);
+  color: var(--renk-arka-plan);
   background-color: var(--renk-ana);
   border-radius: var(--kose-yuvarlakligi);
 }
@@ -279,7 +279,7 @@ textarea:focus {
   padding: var(--bosluk-kucuk) var(--bosluk-buyuk);
   font-family: var(--yazi-tipi);
   font-size: 1rem;
-  color: var(--renk-yazi-acik);
+  color: var(--renk-arka-plan);
   background-color: var(--renk-ana);
   border: none;
   border-radius: var(--kose-yuvarlakligi);
@@ -339,4 +339,35 @@ textarea:focus {
   .proje-kartlari {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* ===== Koyu tema ayrıntıları ===== */
+.site-header {
+  border-bottom: 1px solid var(--renk-kenarlik);
+}
+
+.site-footer {
+  border-top: 1px solid var(--renk-kenarlik);
+}
+
+.profil-fotografi {
+  border: 3px solid var(--renk-ana);
+}
+
+/* Form alanları koyu zeminde */
+#arama-kutusu,
+.form-alani input,
+.form-alani textarea {
+  color: var(--renk-yazi);
+  background-color: var(--renk-kart);
+}
+
+/* Kartın üstüne gelince hafifçe yükselsin */
+.proje-karti {
+  transition: transform var(--gecis-suresi), border-color var(--gecis-suresi);
+}
+
+.proje-karti:hover {
+  transform: translateY(-4px);
+  border-color: var(--renk-ana);
 }
