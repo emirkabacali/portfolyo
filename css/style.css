@@ -227,7 +227,7 @@ textarea:focus {
 
 #arama-kutusu:hover,
 #arama-kutusu:focus {
-  border-color: var(--renk-ana);
+  border-color: var(--renk-vurgu);
 }
 
 /* ===== İletişim formu ===== */
@@ -260,7 +260,7 @@ textarea:focus {
 .form-alani textarea:hover,
 .form-alani input:focus,
 .form-alani textarea:focus {
-  border-color: var(--renk-ana);
+  border-color: var(--renk-vurgu);
 }
 
 /* JS hatalı alana bu sınıfı ekler */
@@ -343,15 +343,18 @@ textarea:focus {
 
 /* ===== Koyu tema ayrıntıları ===== */
 .site-header {
-  border-bottom: 1px solid var(--renk-kenarlik);
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, var(--renk-ana), var(--renk-vurgu)) 1;
 }
 
 .site-footer {
-  border-top: 1px solid var(--renk-kenarlik);
+  border-top: 2px solid;
+  border-image: linear-gradient(90deg, var(--renk-vurgu), var(--renk-ana)) 1;
 }
 
 .profil-fotografi {
-  border: 3px solid var(--renk-ana);
+  border: 3px solid var(--renk-vurgu);
+  box-shadow: 0 0 30px rgba(192, 132, 252, 0.45);
 }
 
 /* Form alanları koyu zeminde */
@@ -370,4 +373,39 @@ textarea:focus {
 .proje-karti:hover {
   transform: translateY(-4px);
   border-color: var(--renk-ana);
+}
+
+/* ===== Mor vurgular ===== */
+/* Sayfa başlığı turkuazdan mora geçişli */
+h1 {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(90deg, var(--renk-ana), var(--renk-vurgu));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Bölüm başlıkları mor, proje kartı başlıkları turkuaz kalsın */
+h2 {
+  color: var(--renk-vurgu);
+}
+
+.proje-karti h2 {
+  color: var(--renk-ana);
+}
+
+/* Hakkımda yazısının solunda mor çizgi */
+.hakkimda article {
+  padding-left: var(--bosluk-orta);
+  border-left: 3px solid var(--renk-vurgu);
+}
+
+/* Gönder düğmesi turkuazdan mora geçişli */
+.gonder-dugmesi {
+  background: linear-gradient(90deg, var(--renk-ana), var(--renk-vurgu));
+}
+
+.gonder-dugmesi:hover,
+.gonder-dugmesi:focus {
+  background: var(--renk-vurgu);
 }
