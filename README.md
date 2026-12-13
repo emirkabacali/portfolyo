@@ -39,7 +39,7 @@ img/            → görseller, img/screenshots/ → ekran görüntüleri
 |---|---|
 | En az 3 ayrı sayfa | index.html, projeler.html, iletisim.html |
 | Tüm sayfalarda ortak gezinme menüsü | index.html, 11-21. satır (projeler.html ve iletisim.html'de aynı satırlar) |
-| Anlamsal etiketler: header / nav / main / section / footer | index.html, 11, 14, 23, 24, 38. satır (diğer sayfalarda da) |
+| Anlamsal etiketler: header / nav / main / section / footer | index.html, 11, 14, 23, 24, 41. satır (diğer sayfalarda da) |
 | Anlamsal etiket: article (statik) | index.html, 31. satır |
 | Anlamsal etiket: article (dinamik proje kartları) | js/app.js, 18. satır |
 | meta viewport | index.html, projeler.html, iletisim.html — 5. satır |
