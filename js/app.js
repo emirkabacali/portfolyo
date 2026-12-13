@@ -85,13 +85,13 @@ const aramaKutusu = document.querySelector('#arama-kutusu');
 function projeAramayaUyuyorMu(proje, arananMetin) {
   const birlesikMetin = [proje.ad, proje.aciklama, ...proje.teknolojiler]
     .join(' ')
-    .toLocaleLowerCase('tr');
+    .toLocaleLowerCase('tr').replaceAll('ı', 'i');
   return birlesikMetin.includes(arananMetin);
 }
 
 if (aramaKutusu) {
   aramaKutusu.addEventListener('input', () => {
-    const arananMetin = aramaKutusu.value.trim().toLocaleLowerCase('tr');
+    const arananMetin = aramaKutusu.value.trim().toLocaleLowerCase('tr').replaceAll('ı', 'i'); // büyük I → ı olunca eşleşme bozulmasın
     const eslesenProjeler = tumProjeler.filter((proje) =>
       projeAramayaUyuyorMu(proje, arananMetin)
     );

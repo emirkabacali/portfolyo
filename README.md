@@ -114,6 +114,11 @@ Bu projede yapay zekâ araçlarından şu şekilde yararlandım:
   bilgilerden Claude Code ile Türkçe olarak özetlendi; tarafımdan kontrol edildi.
 - **Test ve README:** Ekran görüntüleri ve README'deki gereksinim → satır tablosu Claude Code
   ile oluşturuldu, satır numaraları koddan kontrol edildi.
+- **Sonradan yapılan düzenlemeler (Claude Code):** İlk sürümden sonra benim isteklerim
+  doğrultusunda koyu renk tasarım ve turkuaz/mor renk teması uygulandı, profil fotoğrafım
+  kırpılıp küçültülerek eklendi, "Hakkımda" metni sınıfım ve İngilizce seviyemle yeniden
+  yazıldı ve büyük harfle yapılan aramalardaki Türkçe "I/ı" hatası düzeltildi. Her
+  değişiklik tarayıcıda test edildi ve ayrı bir commit olarak kaydedildi.
 
 Hazır şablon veya eğitim videosu kullanılmadı. Kodun her bölümünün ne yaptığını
 açıklayabilecek şekilde inceledim.
