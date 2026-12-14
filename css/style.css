@@ -413,7 +413,7 @@ h2 {
 /* ===== Açık tema (JS body'ye .acik-tema sınıfını ekler) ===== */
 /* Header ve footer koyu kalır; içerik açık renge geçer */
 .acik-tema {
-  --renk-ana: #0b7f84;
+  --renk-ana: #08767b;
   --renk-vurgu: #7c3aed;
   --renk-arka-plan: #f4f7fb;
   --renk-kart: #ffffff;
@@ -426,6 +426,9 @@ h2 {
 /* Header'daki yazılar ve düğmeler her iki temada da koyu zemin üzerinde */
 .acik-tema .site-header,
 .acik-tema .site-footer {
+  --renk-ana: #22e3e8;
+  --renk-vurgu: #c084fc;
+  --renk-arka-plan: #06090c;
   --renk-yazi: #e4eef0;
   --renk-kart: #0e161b;
   --renk-kenarlik: #1c2c33;
@@ -591,4 +594,3 @@ h2 {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
-

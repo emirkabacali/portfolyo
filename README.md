@@ -59,7 +59,7 @@ img/            → görseller ve favicon, img/screenshots/ → ekran görüntü
 | Mobilde açılıp kapanan menü | css/style.css, 124-136. satır (`.ana-menu` / `.ana-menu.acik`) |
 | CSS değişkenleri (:root) | css/style.css, 2. satır |
 | Transition | css/style.css, 129. satır (menü açılışı), 71, 114. satır (renk geçişleri) |
-| Animasyon (@keyframes) | css/style.css, 521-558. satır (proje kartlarının belirmesi) |
+| Animasyon (@keyframes) | css/style.css, 524-561. satır (proje kartlarının belirmesi) |
 | :hover ve :focus | css/style.css, 74-75, 80-83, 117-118, 259-262. satır |
 
 ### JavaScript
@@ -94,10 +94,10 @@ img/            → görseller ve favicon, img/screenshots/ → ekran görüntü
 
 | Özellik | Dosya ve satır |
 |---|---|
-| Açık/koyu tema düğmesi; tercih localStorage'da saklanır | js/app.js, 12-30. satır; css/style.css, 413-481. satır; düğme: her sayfada 15. satır |
-| Teknoloji etiketleriyle filtreleme (aramayla birlikte çalışır) | js/app.js, 118-167. satır; css/style.css, 483-518. satır; alan: projeler.html, 31-32. satır |
-| Proje kartlarında beliriş animasyonu; "hareketi azalt" ayarında kapanır | css/style.css, 521-558. satır |
-| Erişilebilirlik: "İçeriğe geç" bağlantısı, aria-expanded, aria-current, aria-live, aria-invalid | her sayfada 12, 16-21. satır; iletisim.html, 34-51. satır; js/app.js, 8, 196, 200. satır; css/style.css, 560-594. satır |
+| Açık/koyu tema düğmesi; tercih localStorage'da saklanır | js/app.js, 12-30. satır; css/style.css, 413-484. satır; düğme: her sayfada 15. satır |
+| Teknoloji etiketleriyle filtreleme (aramayla birlikte çalışır) | js/app.js, 118-167. satır; css/style.css, 486-521. satır; alan: projeler.html, 31-32. satır |
+| Proje kartlarında beliriş animasyonu; "hareketi azalt" ayarında kapanır | css/style.css, 524-561. satır |
+| Erişilebilirlik: "İçeriğe geç" bağlantısı, aria-expanded, aria-current, aria-live, aria-invalid | her sayfada 12, 16-21. satır; iletisim.html, 34-51. satır; js/app.js, 8, 196, 200. satır; css/style.css, 563-596. satır |
 | Bozuk kayıtlı taslağa karşı try/catch | js/app.js, 252-262. satır |
 | Sekme simgesi (favicon) | img/favicon.svg; bağlantı: her sayfada 7. satır |
 
