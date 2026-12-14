@@ -31,7 +31,10 @@ if (temaDugmesi) {
 // ===== Projeler sayfası: data.json'dan projeleri çekme =====
 const durumMesaji = document.querySelector('#durum-mesaji');
 const projeKartlari = document.querySelector('#proje-kartlari');
+const aramaKutusu = document.querySelector('#arama-kutusu');
+const filtreDugmeleri = document.querySelector('#filtre-dugmeleri');
 let tumProjeler = [];
+let seciliTeknoloji = 'Tümü';
 
 // Tek bir proje için article kartı oluşturur (createElement + textContent)
 function projeKartiOlustur(proje) {
@@ -87,6 +90,9 @@ async function projeleriYukle() {
     }
     tumProjeler = await yanit.json();
     durumMesaji.textContent = '';
+    if (filtreDugmeleri) {
+      filtreDugmeleriniOlustur();
+    }
     projeleriGoster(tumProjeler);
   } catch (hata) {
     durumMesaji.textContent = 'Projeler yüklenemedi. Lütfen daha sonra tekrar deneyin.';
@@ -98,8 +104,7 @@ if (durumMesaji && projeKartlari) {
   projeleriYukle();
 }
 
-// ===== Projeler sayfası: arama =====
-const aramaKutusu = document.querySelector('#arama-kutusu');
+// ===== Projeler sayfası: arama ve teknoloji filtresi =====
 
 // Projenin adında, açıklamasında veya teknolojilerinde aranan metin geçiyor mu?
 function projeAramayaUyuyorMu(proje, arananMetin) {
@@ -109,13 +114,54 @@ function projeAramayaUyuyorMu(proje, arananMetin) {
   return birlesikMetin.includes(arananMetin);
 }
 
+// Proje seçili teknolojiyi kullanıyor mu? ("Tümü" seçiliyse her proje uyar)
+function projeFiltreyeUyuyorMu(proje) {
+  return seciliTeknoloji === 'Tümü' || proje.teknolojiler.includes(seciliTeknoloji);
+}
+
+// Arama metnine ve seçili teknolojiye göre listeyi yeniden oluşturur
+function listeyiGuncelle() {
+  const arananMetin = aramaKutusu.value.trim().toLocaleLowerCase('tr').replaceAll('ı', 'i'); // büyük I → ı olunca eşleşme bozulmasın
+  const eslesenProjeler = tumProjeler.filter((proje) =>
+    projeAramayaUyuyorMu(proje, arananMetin) && projeFiltreyeUyuyorMu(proje)
+  );
+  projeleriGoster(eslesenProjeler);
+}
+
+// Projelerdeki teknolojilerden (tekrarsız) filtre düğmelerini oluşturur
+function filtreDugmeleriniOlustur() {
+  const teknolojiler = ['Tümü', ...new Set(tumProjeler.flatMap((proje) => proje.teknolojiler))];
+  filtreDugmeleri.replaceChildren();
+  teknolojiler.forEach((teknoloji) => {
+    const dugme = document.createElement('button');
+    dugme.type = 'button';
+    dugme.classList.add('filtre-dugmesi');
+    dugme.classList.toggle('secili', teknoloji === seciliTeknoloji);
+    dugme.setAttribute('aria-pressed', String(teknoloji === seciliTeknoloji));
+    dugme.dataset.teknoloji = teknoloji;
+    dugme.textContent = teknoloji;
+    filtreDugmeleri.appendChild(dugme);
+  });
+}
+
 if (aramaKutusu) {
-  aramaKutusu.addEventListener('input', () => {
-    const arananMetin = aramaKutusu.value.trim().toLocaleLowerCase('tr').replaceAll('ı', 'i'); // büyük I → ı olunca eşleşme bozulmasın
-    const eslesenProjeler = tumProjeler.filter((proje) =>
-      projeAramayaUyuyorMu(proje, arananMetin)
-    );
-    projeleriGoster(eslesenProjeler);
+  aramaKutusu.addEventListener('input', listeyiGuncelle);
+}
+
+// Filtre düğmesine tıklanınca o teknolojiyi seçer (tek dinleyici, olay yetkilendirme)
+if (filtreDugmeleri) {
+  filtreDugmeleri.addEventListener('click', (event) => {
+    const tiklanan = event.target.closest('.filtre-dugmesi');
+    if (!tiklanan) {
+      return;
+    }
+    seciliTeknoloji = tiklanan.dataset.teknoloji;
+    filtreDugmeleri.querySelectorAll('.filtre-dugmesi').forEach((dugme) => {
+      const seciliMi = dugme === tiklanan;
+      dugme.classList.toggle('secili', seciliMi);
+      dugme.setAttribute('aria-pressed', String(seciliMi));
+    });
+    listeyiGuncelle();
   });
 }
 

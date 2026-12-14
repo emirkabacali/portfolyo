@@ -480,3 +480,40 @@ h2 {
   }
 }
 
+/* ===== Teknoloji filtresi (düğmeleri JS oluşturur) ===== */
+.filtre-baslik {
+  margin: var(--bosluk-orta) 0 var(--bosluk-kucuk);
+  font-weight: bold;
+}
+
+.filtre-dugmeleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-kucuk);
+}
+
+.filtre-dugmesi {
+  padding: 0.25rem 0.75rem;
+  font-family: var(--yazi-tipi);
+  font-size: 0.85rem;
+  color: var(--renk-yazi);
+  background-color: var(--renk-kart);
+  border: 1px solid var(--renk-kenarlik);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color var(--gecis-suresi), color var(--gecis-suresi), border-color var(--gecis-suresi);
+}
+
+.filtre-dugmesi:hover,
+.filtre-dugmesi:focus {
+  color: var(--renk-vurgu);
+  border-color: var(--renk-vurgu);
+}
+
+/* Seçili filtre */
+.filtre-dugmesi.secili {
+  color: var(--renk-arka-plan);
+  background-color: var(--renk-ana);
+  border-color: var(--renk-ana);
+}
+
