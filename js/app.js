@@ -8,6 +8,26 @@ if (menuDugmesi && anaMenu) {
   });
 }
 
+// ===== Açık/koyu tema (tüm sayfalarda) =====
+const temaDugmesi = document.querySelector('.tema-dugmesi');
+const TEMA_ANAHTARI = 'temaTercihi'; // localStorage anahtarı
+
+// Temayı uygular ve düğme yazısını bir sonraki seçeneğe göre ayarlar
+function temayiUygula(tema) {
+  const acikMi = tema === 'acik';
+  document.body.classList.toggle('acik-tema', acikMi);
+  temaDugmesi.textContent = acikMi ? 'Koyu tema' : 'Açık tema';
+}
+
+if (temaDugmesi) {
+  temayiUygula(localStorage.getItem(TEMA_ANAHTARI) || 'koyu');
+  temaDugmesi.addEventListener('click', () => {
+    const yeniTema = document.body.classList.contains('acik-tema') ? 'koyu' : 'acik';
+    temayiUygula(yeniTema);
+    localStorage.setItem(TEMA_ANAHTARI, yeniTema);
+  });
+}
+
 // ===== Projeler sayfası: data.json'dan projeleri çekme =====
 const durumMesaji = document.querySelector('#durum-mesaji');
 const projeKartlari = document.querySelector('#proje-kartlari');

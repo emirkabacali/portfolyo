@@ -409,3 +409,74 @@ h2 {
 .gonder-dugmesi:focus {
   background: var(--renk-vurgu);
 }
+
+/* ===== Açık tema (JS body'ye .acik-tema sınıfını ekler) ===== */
+/* Header ve footer koyu kalır; içerik açık renge geçer */
+.acik-tema {
+  --renk-ana: #0b7f84;
+  --renk-vurgu: #7c3aed;
+  --renk-arka-plan: #f4f7fb;
+  --renk-kart: #ffffff;
+  --renk-yazi: #14202b;
+  --renk-kenarlik: #d5dde6;
+  --renk-hata: #c0392b;
+  --renk-basari: #2f7d12;
+}
+
+/* Header'daki yazılar ve düğmeler her iki temada da koyu zemin üzerinde */
+.acik-tema .site-header,
+.acik-tema .site-footer {
+  --renk-yazi: #e4eef0;
+  --renk-kart: #0e161b;
+  --renk-kenarlik: #1c2c33;
+}
+
+/* ===== Tema düğmesi ===== */
+.tema-dugmesi {
+  margin-left: auto;
+  margin-right: var(--bosluk-kucuk);
+  padding: var(--bosluk-kucuk) var(--bosluk-orta);
+  font-family: var(--yazi-tipi);
+  font-size: 1rem;
+  color: var(--renk-yazi);
+  background-color: var(--renk-kart);
+  border: 1px solid var(--renk-kenarlik);
+  border-radius: var(--kose-yuvarlakligi);
+  cursor: pointer;
+  transition: background-color var(--gecis-suresi), color var(--gecis-suresi);
+}
+
+.tema-dugmesi:hover,
+.tema-dugmesi:focus {
+  color: var(--renk-arka-plan);
+  background-color: var(--renk-vurgu);
+}
+
+/* Dar telefonlarda logo ve iki düğme tek satıra sığsın */
+.logo {
+  font-size: 1.1rem;
+}
+
+.tema-dugmesi,
+.menu-dugmesi {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+/* Masaüstü ve tablette tema düğmesi menünün sağında */
+@media (min-width: 600px) {
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .ana-menu {
+    margin-left: auto;
+  }
+
+  .tema-dugmesi {
+    order: 1;
+    margin-right: 0;
+    margin-left: var(--bosluk-orta);
+  }
+}
+
