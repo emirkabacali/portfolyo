@@ -35,6 +35,7 @@ const projeKartlari = document.querySelector('#proje-kartlari');
 const aramaKutusu = document.querySelector('#arama-kutusu');
 const filtreDugmeleri = document.querySelector('#filtre-dugmeleri');
 let tumProjeler = [];
+let projelerYuklendi = false; // veri gelmeden arama/filtre listeyi değiştirmesin
 let seciliTeknoloji = 'Tümü';
 
 // Tek bir proje için article kartı oluşturur (createElement + textContent)
@@ -90,11 +91,12 @@ async function projeleriYukle() {
       throw new Error('Veri alınamadı: ' + yanit.status);
     }
     tumProjeler = await yanit.json();
+    projelerYuklendi = true;
     durumMesaji.textContent = '';
     if (filtreDugmeleri) {
       filtreDugmeleriniOlustur();
     }
-    projeleriGoster(tumProjeler);
+    listeyiGuncelle(); // yüklenirken kutuya yazılmış bir arama varsa onu da uygular
   } catch (hata) {
     durumMesaji.textContent = 'Projeler yüklenemedi. Lütfen daha sonra tekrar deneyin.';
     console.error(hata);
@@ -122,6 +124,9 @@ function projeFiltreyeUyuyorMu(proje) {
 
 // Arama metnine ve seçili teknolojiye göre listeyi yeniden oluşturur
 function listeyiGuncelle() {
+  if (!projelerYuklendi) {
+    return; // "yükleniyor" veya hata mesajı ekranda kalsın
+  }
   const arananMetin = aramaKutusu.value.trim().toLocaleLowerCase('tr').replaceAll('ı', 'i'); // büyük I → ı olunca eşleşme bozulmasın
   const eslesenProjeler = tumProjeler.filter((proje) =>
     projeAramayaUyuyorMu(proje, arananMetin) && projeFiltreyeUyuyorMu(proje)

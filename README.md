@@ -1,6 +1,7 @@
 # Emir Kabacalı — Kişisel Portfolyo
 
 **Canlı site:** https://emirkabacali.github.io/portfolyo/
+
 **GitHub deposu:** https://github.com/emirkabacali/portfolyo
 
 > Not: Projeler sayfası verileri data.json'dan fetch ile çeker. Site zip'ten
@@ -23,6 +24,8 @@ kütüphane kullanmadan) geliştirilmiştir.
 - **iletisim.html** — Doğrulamalı iletişim formu. Hata mesajları ilgili alanın altında
   gösterilir, yazılanlar taslak olarak localStorage'da saklanır.
 
+Üç sayfada da aynı gezinme menüsü (telefonda açılıp kapanır) ve açık/koyu tema düğmesi bulunur.
+
 ## Klasör yapısı
 
 ```
@@ -42,7 +45,7 @@ img/            → görseller ve favicon, img/screenshots/ → ekran görüntü
 | Tüm sayfalarda ortak gezinme menüsü | index.html, 13-24. satır (projeler.html ve iletisim.html'de aynı satırlar) |
 | Anlamsal etiketler: header / nav / main / section / footer | index.html, 13, 17, 26, 27, 42. satır (diğer sayfalarda da) |
 | Anlamsal etiket: article (statik) | index.html, 33. satır |
-| Anlamsal etiket: article (dinamik proje kartları) | js/app.js, 42. satır |
+| Anlamsal etiket: article (dinamik proje kartları) | js/app.js, 43. satır |
 | meta viewport | index.html, projeler.html, iletisim.html — 5. satır |
 | Doğrulama nitelikli form (required, type="email", minlength) | iletisim.html, 34, 40, 46. satır |
 | Görsellerde anlamlı alt metni | index.html, 28. satır |
@@ -67,24 +70,24 @@ img/            → görseller ve favicon, img/screenshots/ → ekran görüntü
 | Gereksinim | Dosya ve satır |
 |---|---|
 | Harici .js dosyası, satır içi olay yok | js/app.js (bağlantı: her sayfada 9. satır) |
-| addEventListener — click | js/app.js, 6. satır (menü), 25. satır (tema), 154. satır (filtre) |
-| addEventListener — input | js/app.js, 149. satır (arama), 266. satır (form taslağı) |
-| addEventListener — submit | js/app.js, 216. satır |
-| JSON verisinden createElement ile dinamik öğe | js/app.js, 41-70. satır (`projeKartiOlustur`), 133-146. satır (filtre düğmeleri) |
-| Arama ve filtreleme | js/app.js, 108-167. satır |
+| addEventListener — click | js/app.js, 6. satır (menü), 25. satır (tema), 159. satır (filtre) |
+| addEventListener — input | js/app.js, 154. satır (arama), 271. satır (form taslağı) |
+| addEventListener — submit | js/app.js, 221. satır |
+| JSON verisinden createElement ile dinamik öğe | js/app.js, 42-71. satır (`projeKartiOlustur`), 138-151. satır (filtre düğmeleri) |
+| Arama ve filtreleme | js/app.js, 110-172. satır |
 | classList ile görünüm değiştirme | js/app.js, 7. satır (menü), 19. satır (açık/koyu tema) |
-| fetch ve async/await | js/app.js, 85-102. satır (`projeleriYukle`) |
-| Yükleniyor ve hata durumları | js/app.js, 86. satır (yükleniyor), 99. satır (hata); alan: projeler.html, 37. satır |
-| localStorage | js/app.js, 24 ve 28. satır (tema tercihi), 236-267. satır (form taslağı), 222. satır (silme) |
-| Gönderimde JS doğrulama (preventDefault) | js/app.js, 217. satır |
-| Hata mesajı ilgili alanın yanında | js/app.js, 190-202. satır; alanlar: iletisim.html, 35, 41, 47. satır |
-| Başarılı gönderimde geri bildirim | js/app.js, 220. satır; alan: iletisim.html, 51. satır |
+| fetch ve async/await | js/app.js, 86-104. satır (`projeleriYukle`) |
+| Yükleniyor ve hata durumları | js/app.js, 87. satır (yükleniyor), 101. satır (hata); alan: projeler.html, 37. satır |
+| localStorage | js/app.js, 24 ve 28. satır (tema tercihi), 241-272. satır (form taslağı), 227. satır (silme) |
+| Gönderimde JS doğrulama (preventDefault) | js/app.js, 222. satır |
+| Hata mesajı ilgili alanın yanında | js/app.js, 195-207. satır; alanlar: iletisim.html, 35, 41, 47. satır |
+| Başarılı gönderimde geri bildirim | js/app.js, 225. satır; alan: iletisim.html, 51. satır |
 
 ### Güvenli kodlama ve kod yönetimi
 
 | Gereksinim | Nerede |
 |---|---|
-| Kullanıcı girdisi textContent ile yazılır | Projede `innerHTML` hiç kullanılmadı; örn. js/app.js, 46, 76, 193. satır |
+| Kullanıcı girdisi textContent ile yazılır | Projede `innerHTML` hiç kullanılmadı; örn. js/app.js, 47, 77, 198. satır |
 | API anahtarı depoda yok | Harici API kullanılmadı, anahtar gerekmez |
 | GitHub deposu ve anlamlı commit'ler | https://github.com/emirkabacali/portfolyo/commits/main |
 | Düzenli klasör yapısı | css/, js/, img/ |
@@ -95,10 +98,10 @@ img/            → görseller ve favicon, img/screenshots/ → ekran görüntü
 | Özellik | Dosya ve satır |
 |---|---|
 | Açık/koyu tema düğmesi; tercih localStorage'da saklanır | js/app.js, 12-30. satır; css/style.css, 413-484. satır; düğme: her sayfada 15. satır |
-| Teknoloji etiketleriyle filtreleme (aramayla birlikte çalışır) | js/app.js, 118-167. satır; css/style.css, 486-521. satır; alan: projeler.html, 31-32. satır |
+| Teknoloji etiketleriyle filtreleme (aramayla birlikte çalışır) | js/app.js, 120-172. satır; css/style.css, 486-521. satır; alan: projeler.html, 31-32. satır |
 | Proje kartlarında beliriş animasyonu; "hareketi azalt" ayarında kapanır | css/style.css, 524-561. satır |
-| Erişilebilirlik: "İçeriğe geç" bağlantısı, aria-expanded, aria-current, aria-live, aria-invalid | her sayfada 12, 16-21. satır; iletisim.html, 34-51. satır; js/app.js, 8, 196, 200. satır; css/style.css, 563-596. satır |
-| Bozuk kayıtlı taslağa karşı try/catch | js/app.js, 252-262. satır |
+| Erişilebilirlik: "İçeriğe geç" bağlantısı, aria-expanded, aria-current, aria-live, aria-invalid | her sayfada 12, 16-21. satır; iletisim.html, 34-51. satır; js/app.js, 8, 201, 205. satır; css/style.css, 563-596. satır |
+| Bozuk kayıtlı taslağa karşı try/catch | js/app.js, 257-267. satır |
 | Sekme simgesi (favicon) | img/favicon.svg; bağlantı: her sayfada 7. satır |
 
 ## Kullanılan API
