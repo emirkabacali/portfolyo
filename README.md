@@ -18,7 +18,8 @@ kütüphane kullanmadan) geliştirilmiştir.
 
 - **index.html** — Ana sayfa: profil görseli, kısa giriş ve "Hakkımda" bölümü.
 - **projeler.html** — Projelerin listesi. Proje verileri `data.json` dosyasından fetch ile
-  çekilir ve kartlar JavaScript ile oluşturulur; arama kutusu ile projeler süzülebilir.
+  çekilir ve kartlar JavaScript ile oluşturulur; arama kutusu ve teknoloji düğmeleri ile
+  projeler süzülebilir.
 - **iletisim.html** — Doğrulamalı iletişim formu. Hata mesajları ilgili alanın altında
   gösterilir, yazılanlar taslak olarak localStorage'da saklanır.
 
@@ -28,7 +29,7 @@ kütüphane kullanmadan) geliştirilmiştir.
 index.html, projeler.html, iletisim.html, data.json, README.md
 css/style.css   → tek stil dosyası
 js/app.js       → tek JavaScript dosyası
-img/            → görseller, img/screenshots/ → ekran görüntüleri
+img/            → görseller ve favicon, img/screenshots/ → ekran görüntüleri
 ```
 
 ## Gereksinimlerin karşılandığı yerler
@@ -38,55 +39,67 @@ img/            → görseller, img/screenshots/ → ekran görüntüleri
 | Gereksinim | Dosya ve satır |
 |---|---|
 | En az 3 ayrı sayfa | index.html, projeler.html, iletisim.html |
-| Tüm sayfalarda ortak gezinme menüsü | index.html, 11-21. satır (projeler.html ve iletisim.html'de aynı satırlar) |
-| Anlamsal etiketler: header / nav / main / section / footer | index.html, 11, 14, 23, 24, 41. satır (diğer sayfalarda da) |
-| Anlamsal etiket: article (statik) | index.html, 31. satır |
-| Anlamsal etiket: article (dinamik proje kartları) | js/app.js, 18. satır |
+| Tüm sayfalarda ortak gezinme menüsü | index.html, 13-24. satır (projeler.html ve iletisim.html'de aynı satırlar) |
+| Anlamsal etiketler: header / nav / main / section / footer | index.html, 13, 17, 26, 27, 42. satır (diğer sayfalarda da) |
+| Anlamsal etiket: article (statik) | index.html, 33. satır |
+| Anlamsal etiket: article (dinamik proje kartları) | js/app.js, 42. satır |
 | meta viewport | index.html, projeler.html, iletisim.html — 5. satır |
-| Doğrulama nitelikli form (required, type="email", minlength) | iletisim.html, 31, 37, 43. satır |
-| Görsellerde anlamlı alt metni | index.html, 25. satır |
+| Doğrulama nitelikli form (required, type="email", minlength) | iletisim.html, 34, 40, 46. satır |
+| Görsellerde anlamlı alt metni | index.html, 28. satır |
 
 ### CSS
 
 | Gereksinim | Dosya ve satır |
 |---|---|
-| Tek harici stil dosyası | css/style.css (bağlantı: her sayfada 7. satır) |
+| Tek harici stil dosyası | css/style.css (bağlantı: her sayfada 8. satır) |
 | Flexbox | css/style.css, 89-90. satır (header), 139. satır (menü listesi) |
-| CSS Grid | css/style.css, 171-173. satır; sütun sayısı 323. ve 339. satır |
+| CSS Grid | css/style.css, 171-173. satır; sütun sayısı 324. ve 340. satır |
 | Medya sorgusu — tablet (600px) | css/style.css, 301. satır |
 | Medya sorgusu — masaüstü (1024px) | css/style.css, 329. satır |
 | Mobilde açılıp kapanan menü | css/style.css, 124-136. satır (`.ana-menu` / `.ana-menu.acik`) |
 | CSS değişkenleri (:root) | css/style.css, 2. satır |
 | Transition | css/style.css, 129. satır (menü açılışı), 71, 114. satır (renk geçişleri) |
+| Animasyon (@keyframes) | css/style.css, 521-558. satır (proje kartlarının belirmesi) |
 | :hover ve :focus | css/style.css, 74-75, 80-83, 117-118, 259-262. satır |
 
 ### JavaScript
 
 | Gereksinim | Dosya ve satır |
 |---|---|
-| Harici .js dosyası, satır içi olay yok | js/app.js (bağlantı: her sayfada 8. satır) |
-| addEventListener — click | js/app.js, 6. satır |
-| addEventListener — input | js/app.js, 93. satır (arama), 191. satır (form taslağı) |
-| addEventListener — submit | js/app.js, 147. satır |
-| JSON verisinden createElement ile dinamik öğe | js/app.js, 17-46. satır (`projeKartiOlustur`) |
-| Arama | js/app.js, 85-100. satır |
-| classList ile görünüm değiştirme | js/app.js, 7. satır (`classList.toggle('acik')`) |
-| fetch ve async/await | js/app.js, 61-75. satır (`projeleriYukle`) |
-| Yükleniyor ve hata durumları | js/app.js, 62. satır (yükleniyor), 72. satır (hata); alan: projeler.html, 31. satır |
-| localStorage | js/app.js, 168-192. satır (taslak kaydetme/yükleme), 153. satır (silme) |
-| Gönderimde JS doğrulama (preventDefault) | js/app.js, 148. satır |
-| Hata mesajı ilgili alanın yanında | js/app.js, 123-133. satır; alanlar: iletisim.html, 32, 38, 44. satır |
-| Başarılı gönderimde geri bildirim | js/app.js, 151. satır; alan: iletisim.html, 48. satır |
+| Harici .js dosyası, satır içi olay yok | js/app.js (bağlantı: her sayfada 9. satır) |
+| addEventListener — click | js/app.js, 6. satır (menü), 25. satır (tema), 154. satır (filtre) |
+| addEventListener — input | js/app.js, 149. satır (arama), 266. satır (form taslağı) |
+| addEventListener — submit | js/app.js, 216. satır |
+| JSON verisinden createElement ile dinamik öğe | js/app.js, 41-70. satır (`projeKartiOlustur`), 133-146. satır (filtre düğmeleri) |
+| Arama ve filtreleme | js/app.js, 108-167. satır |
+| classList ile görünüm değiştirme | js/app.js, 7. satır (menü), 19. satır (açık/koyu tema) |
+| fetch ve async/await | js/app.js, 85-102. satır (`projeleriYukle`) |
+| Yükleniyor ve hata durumları | js/app.js, 86. satır (yükleniyor), 99. satır (hata); alan: projeler.html, 37. satır |
+| localStorage | js/app.js, 24 ve 28. satır (tema tercihi), 236-267. satır (form taslağı), 222. satır (silme) |
+| Gönderimde JS doğrulama (preventDefault) | js/app.js, 217. satır |
+| Hata mesajı ilgili alanın yanında | js/app.js, 190-202. satır; alanlar: iletisim.html, 35, 41, 47. satır |
+| Başarılı gönderimde geri bildirim | js/app.js, 220. satır; alan: iletisim.html, 51. satır |
 
 ### Güvenli kodlama ve kod yönetimi
 
 | Gereksinim | Nerede |
 |---|---|
-| Kullanıcı girdisi textContent ile yazılır | Projede `innerHTML` hiç kullanılmadı; örn. js/app.js, 22, 52, 126. satır |
+| Kullanıcı girdisi textContent ile yazılır | Projede `innerHTML` hiç kullanılmadı; örn. js/app.js, 46, 76, 193. satır |
 | API anahtarı depoda yok | Harici API kullanılmadı, anahtar gerekmez |
 | GitHub deposu ve anlamlı commit'ler | https://github.com/emirkabacali/portfolyo/commits/main |
 | Düzenli klasör yapısı | css/, js/, img/ |
 | Açıklayıcı adlar | örn. `projeleriYukle`, `projeleriGoster`, `formuDogrula`, `taslagiKaydet` |
+
+## Ekstra özellikler (alt sınırın üzerinde)
+
+| Özellik | Dosya ve satır |
+|---|---|
+| Açık/koyu tema düğmesi; tercih localStorage'da saklanır | js/app.js, 12-30. satır; css/style.css, 413-481. satır; düğme: her sayfada 15. satır |
+| Teknoloji etiketleriyle filtreleme (aramayla birlikte çalışır) | js/app.js, 118-167. satır; css/style.css, 483-518. satır; alan: projeler.html, 31-32. satır |
+| Proje kartlarında beliriş animasyonu; "hareketi azalt" ayarında kapanır | css/style.css, 521-558. satır |
+| Erişilebilirlik: "İçeriğe geç" bağlantısı, aria-expanded, aria-current, aria-live, aria-invalid | her sayfada 12, 16-21. satır; iletisim.html, 34-51. satır; js/app.js, 8, 196, 200. satır; css/style.css, 560-594. satır |
+| Bozuk kayıtlı taslağa karşı try/catch | js/app.js, 252-262. satır |
+| Sekme simgesi (favicon) | img/favicon.svg; bağlantı: her sayfada 7. satır |
 
 ## Kullanılan API
 
@@ -117,8 +130,10 @@ Bu projede yapay zekâ araçlarından şu şekilde yararlandım:
 - **Sonradan yapılan düzenlemeler (Claude Code):** İlk sürümden sonra benim isteklerim
   doğrultusunda koyu renk tasarım ve turkuaz/mor renk teması uygulandı, profil fotoğrafım
   kırpılıp küçültülerek eklendi, "Hakkımda" metni sınıfım ve İngilizce seviyemle yeniden
-  yazıldı ve büyük harfle yapılan aramalardaki Türkçe "I/ı" hatası düzeltildi. Her
-  değişiklik tarayıcıda test edildi ve ayrı bir commit olarak kaydedildi.
+  yazıldı ve büyük harfle yapılan aramalardaki Türkçe "I/ı" hatası düzeltildi. Ardından
+  "Ekstra özellikler" bölümündeki açık/koyu tema, teknoloji filtresi, kart animasyonu,
+  erişilebilirlik iyileştirmeleri ve sekme simgesi Claude Code ile eklendi. Her değişiklik
+  tarayıcıda test edildi ve ayrı bir commit olarak kaydedildi.
 
 Hazır şablon veya eğitim videosu kullanılmadı. Kodun her bölümünün ne yaptığını
 açıklayabilecek şekilde inceledim.
