@@ -4,7 +4,8 @@ const anaMenu = document.querySelector('.ana-menu');
 
 if (menuDugmesi && anaMenu) {
   menuDugmesi.addEventListener('click', () => {
-    anaMenu.classList.toggle('acik');
+    const acikMi = anaMenu.classList.toggle('acik');
+    menuDugmesi.setAttribute('aria-expanded', String(acikMi)); // ekran okuyucuya menünün durumunu bildirir
   });
 }
 
@@ -192,9 +193,11 @@ function alaniDogrula(alan) {
   hataOgesi.textContent = mesaj;
   if (mesaj) {
     alan.classList.add('hatali');
+    alan.setAttribute('aria-invalid', 'true');
     return false;
   }
   alan.classList.remove('hatali');
+  alan.removeAttribute('aria-invalid');
   return true;
 }
 

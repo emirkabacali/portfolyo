@@ -8,20 +8,21 @@
   <script src="js/app.js" defer></script>
 </head>
 <body>
+  <a href="#icerik" class="atlama-baglantisi">İçeriğe geç</a>
   <header class="site-header">
     <a href="index.html" class="logo">Emir Kabacalı</a>
     <button class="tema-dugmesi" type="button">Açık tema</button>
-    <button class="menu-dugmesi" type="button">Menü</button>
-    <nav class="ana-menu">
+    <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+    <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
       <ul>
         <li><a href="index.html">Ana Sayfa</a></li>
-        <li><a href="projeler.html">Projeler</a></li>
+        <li><a href="projeler.html" aria-current="page">Projeler</a></li>
         <li><a href="iletisim.html">İletişim</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="icerik">
     <section class="projeler-baslik">
       <h1>Projelerim</h1>
       <label for="arama-kutusu">Projelerde ara</label>
@@ -31,7 +32,8 @@
     </section>
 
     <section class="projeler-listesi">
-      <p class="durum-mesaji" id="durum-mesaji"></p>
+      <h2 class="gorunmez">Proje listesi</h2>
+      <p class="durum-mesaji" id="durum-mesaji" aria-live="polite"></p>
       <div class="proje-kartlari" id="proje-kartlari"></div>
     </section>
   </main>

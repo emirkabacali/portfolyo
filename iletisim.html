@@ -8,20 +8,21 @@
   <script src="js/app.js" defer></script>
 </head>
 <body>
+  <a href="#icerik" class="atlama-baglantisi">İçeriğe geç</a>
   <header class="site-header">
     <a href="index.html" class="logo">Emir Kabacalı</a>
     <button class="tema-dugmesi" type="button">Açık tema</button>
-    <button class="menu-dugmesi" type="button">Menü</button>
-    <nav class="ana-menu">
+    <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+    <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
       <ul>
         <li><a href="index.html">Ana Sayfa</a></li>
         <li><a href="projeler.html">Projeler</a></li>
-        <li><a href="iletisim.html">İletişim</a></li>
+        <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="icerik">
     <section class="iletisim">
       <h1>İletişim</h1>
       <p>Bana aşağıdaki form ile ulaşabilirsiniz.</p>
@@ -29,24 +30,24 @@
       <form class="iletisim-formu" id="iletisim-formu" novalidate>
         <div class="form-alani">
           <label for="ad">Adınız</label>
-          <input type="text" id="ad" name="ad" required minlength="2">
-          <p class="hata-mesaji" id="ad-hata"></p>
+          <input type="text" id="ad" name="ad" aria-describedby="ad-hata" required minlength="2">
+          <p class="hata-mesaji" id="ad-hata" aria-live="polite"></p>
         </div>
 
         <div class="form-alani">
           <label for="eposta">E-posta adresiniz</label>
-          <input type="email" id="eposta" name="eposta" required>
-          <p class="hata-mesaji" id="eposta-hata"></p>
+          <input type="email" id="eposta" name="eposta" aria-describedby="eposta-hata" required>
+          <p class="hata-mesaji" id="eposta-hata" aria-live="polite"></p>
         </div>
 
         <div class="form-alani">
           <label for="mesaj">Mesajınız</label>
-          <textarea id="mesaj" name="mesaj" rows="5" required minlength="10"></textarea>
-          <p class="hata-mesaji" id="mesaj-hata"></p>
+          <textarea id="mesaj" name="mesaj" aria-describedby="mesaj-hata" rows="5" required minlength="10"></textarea>
+          <p class="hata-mesaji" id="mesaj-hata" aria-live="polite"></p>
         </div>
 
         <button type="submit" class="gonder-dugmesi">Gönder</button>
-        <p class="basari-mesaji" id="basari-mesaji"></p>
+        <p class="basari-mesaji" id="basari-mesaji" aria-live="polite"></p>
       </form>
     </section>
   </main>

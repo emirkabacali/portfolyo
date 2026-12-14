@@ -395,7 +395,7 @@ h2 {
 }
 
 /* Hakkımda yazısının solunda mor çizgi */
-.hakkimda article {
+.hakkimda {
   padding-left: var(--bosluk-orta);
   border-left: 3px solid var(--renk-vurgu);
 }
@@ -555,5 +555,40 @@ h2 {
   .proje-karti {
     animation: none;
   }
+}
+
+/* ===== Erişilebilirlik ===== */
+/* Klavyeyle gezenler için "İçeriğe geç" bağlantısı: yalnızca odaklanınca görünür */
+.atlama-baglantisi {
+  position: absolute;
+  top: -100px;
+  left: var(--bosluk-orta);
+  z-index: 10;
+  padding: var(--bosluk-kucuk) var(--bosluk-orta);
+  color: var(--renk-ana-koyu);
+  background-color: var(--renk-ana);
+  border-radius: var(--kose-yuvarlakligi);
+}
+
+.atlama-baglantisi:focus {
+  top: var(--bosluk-kucuk);
+  color: var(--renk-ana-koyu);
+}
+
+/* Ekranda görünmeyen ama ekran okuyucunun okuduğu metin */
+.gorunmez {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Bulunulan sayfanın menü bağlantısı vurgulu */
+.ana-menu a[aria-current="page"] {
+  color: var(--renk-ana);
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
