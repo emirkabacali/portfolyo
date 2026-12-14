@@ -517,3 +517,43 @@ h2 {
   border-color: var(--renk-ana);
 }
 
+/* ===== Kart animasyonu: kartlar sayfaya aşağıdan yumuşakça gelir ===== */
+@keyframes kart-belirme {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.proje-karti {
+  animation: kart-belirme 0.5s ease-out backwards;
+}
+
+/* Kartlar sırayla gelsin */
+.proje-karti:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.proje-karti:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.proje-karti:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.proje-karti:nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+/* Hareketi azaltma ayarı açık olan kullanıcılarda animasyon kapalı */
+@media (prefers-reduced-motion: reduce) {
+  .proje-karti {
+    animation: none;
+  }
+}
+
