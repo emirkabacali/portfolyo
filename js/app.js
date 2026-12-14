@@ -249,10 +249,16 @@ function taslagiYukle() {
   if (!kayitliTaslak) {
     return;
   }
-  const taslak = JSON.parse(kayitliTaslak);
-  iletisimFormu.ad.value = taslak.ad || '';
-  iletisimFormu.eposta.value = taslak.eposta || '';
-  iletisimFormu.mesaj.value = taslak.mesaj || '';
+  try {
+    const taslak = JSON.parse(kayitliTaslak);
+    iletisimFormu.ad.value = taslak.ad || '';
+    iletisimFormu.eposta.value = taslak.eposta || '';
+    iletisimFormu.mesaj.value = taslak.mesaj || '';
+  } catch (hata) {
+    // Kayıt bozulmuşsa sil; form boş başlar ve taslak kaydı çalışmaya devam eder
+    localStorage.removeItem(TASLAK_ANAHTARI);
+    console.error(hata);
+  }
 }
 
 if (iletisimFormu) {
